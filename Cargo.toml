@@ -1,0 +1,20 @@
+[package]
+name = "agent-audit"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+agentmesh = "=4.0.0"
+# Enable AGT's existing Rego engine to be shared with MCP's blocking worker.
+regorus = { version = "=0.10.1", default-features = false, features = ["arc"] }
+rmcp = { version = "=3.15.0", default-features = false, features = ["macros", "server", "transport-io"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[dev-dependencies]
+rmcp = { version = "=3.15.0", default-features = false, features = ["client", "transport-child-process"] }
+tempfile = "3"

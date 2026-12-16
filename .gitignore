@@ -1,0 +1,7 @@
+# Raw hook captures can contain tool arguments and results. Keep them out of the repository.
+evidence/
+*.jsonl
+/target/
+*.sqlite
+*.sqlite-*
+
