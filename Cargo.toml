@@ -2,7 +2,9 @@
 name = "agent-audit"
 version = "0.1.0"
 edition = "2024"
+description = "Agent Audit: verify fresh evidence before MCP writes and record the decision"
 license = "MIT"
+repository = "https://github.com/yeturis/agent-audit"
 publish = false
 
 [dependencies]
