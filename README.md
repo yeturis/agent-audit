@@ -76,7 +76,7 @@ The [AGT Rust SDK](https://crates.io/crates/agentmesh/4.0.0) evaluates the [defa
 
 This is a reference implementation, not a production sandbox. It trusts its local database and the operator who admits evidence. In production, isolate the verifier and storage from the agent, restrict evidence ingestion to the authoritative source, and expose the write only through the gate. The audit rows are not tamper-evident. This demo does not control prompts, native agent memory, or model reasoning.
 
-**Related kit:** [Business Policy Lookup](https://github.com/yeturis/business-policy-lookup) answers which business rule applies. It is read-only and does not depend on Agent Audit.
+**Related kit:** [Business Policy Lookup](https://github.com/yeturis/agent-policy-lookup) answers which business rule applies. It is read-only and does not depend on Agent Audit.
 
 ## License
 

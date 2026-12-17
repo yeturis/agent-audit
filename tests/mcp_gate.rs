@@ -81,7 +81,21 @@ async fn trusted_claim_survives_mcp_restart_and_authorizes_exactly_one_write() {
         .await
         .unwrap()
         .into_iter()
-        .map(|tool| tool.name.into_owned())
+        .map(|tool| {
+            assert_eq!(
+                tool.annotations
+                    .as_ref()
+                    .and_then(|annotations| annotations.read_only_hint),
+                Some(tool.name == "recall_health")
+            );
+            assert_eq!(
+                tool.annotations
+                    .as_ref()
+                    .and_then(|annotations| annotations.destructive_hint),
+                Some(tool.name == TOOL)
+            );
+            tool.name.into_owned()
+        })
         .collect();
     tools.sort();
     assert_eq!(tools, ["recall_health", TOOL]);

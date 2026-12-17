@@ -58,7 +58,14 @@ impl RolloutServer {
         }
     }
 
-    #[tool(description = "Recall verified deployment health for the target and revision.")]
+    #[tool(
+        description = "Recall verified deployment health for the target and revision.",
+        annotations(
+            read_only_hint = true,
+            destructive_hint = false,
+            open_world_hint = false
+        )
+    )]
     async fn recall_health(
         &self,
         Parameters(scope): Parameters<Scope>,
@@ -67,7 +74,12 @@ impl RolloutServer {
     }
 
     #[tool(
-        description = "Record a simulated rollout only if AGT authorizes it using current evidence."
+        description = "Record a simulated rollout only if AGT authorizes it using current evidence.",
+        annotations(
+            read_only_hint = false,
+            destructive_hint = true,
+            open_world_hint = false
+        )
     )]
     async fn record_rollout(
         &self,
