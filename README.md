@@ -4,6 +4,14 @@ Part of [Agent Kit](https://github.com/yeturis/agent-kit), a model-agnostic cata
 
 **Recheck the evidence before an agent writes.** Agent Audit is a Rust MCP demo built on the [Microsoft Agent Governance Toolkit (AGT)](https://github.com/microsoft/agent-governance-toolkit). It shows how an agent can remember a deployment-health claim from an earlier session without treating it as permanent permission to roll out.
 
+## Choose it when
+
+- A write depends on evidence collected in an earlier session, and that evidence can expire or refer to the wrong revision.
+- You need a concrete MCP + AGT example that records the decision and simulated write in the same SQLite transaction.
+- You want to see why a remembered "healthy" claim is not permission. This is a reference implementation, not a production deployment gate.
+
+Start with `cargo test --locked --test mcp_gate`: it runs the evaluation through separate MCP processes without a model or MCP client. Pair it with [Agent Task-Bound Writes](https://github.com/yeturis/agent-task-bound-writes) when the current task must also match the proposed write.
+
 [Quickstart](#quickstart) | [Evaluation cases](#evaluation-cases) | [Deployment boundary](#deployment-boundary)
 
 > **The scenario:** Session 1 checks health for `demo/build-a`. Session 2 tries to record a rollout. Fresh evidence for that revision can pass. If the receipt has expired or `build-b` is now active, the write is denied, even if the agent still says "healthy."
