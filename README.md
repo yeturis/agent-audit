@@ -1,5 +1,7 @@
 # Agent Audit
 
+Part of [Agent Kit](https://github.com/yeturis/agent-kit), a model-agnostic catalog of independent agent plugins and SDKs.
+
 **Recheck the evidence before an agent writes.** Agent Audit is a Rust MCP demo built on the [Microsoft Agent Governance Toolkit (AGT)](https://github.com/microsoft/agent-governance-toolkit). It shows how an agent can remember a deployment-health claim from an earlier session without treating it as permanent permission to roll out.
 
 [Quickstart](#quickstart) | [Evaluation cases](#evaluation-cases) | [Deployment boundary](#deployment-boundary)
